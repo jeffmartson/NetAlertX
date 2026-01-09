@@ -1,4 +1,4 @@
-FROM alpine:3.20 as builder
+FROM alpine:3.23.2 as builder
 
 ARG INSTALL_DIR=/app
 
@@ -21,7 +21,7 @@ RUN pip install netifaces tplink-omada-client pycryptodome requests paho-mqtt sc
     && bash -c "find ${INSTALL_DIR} -type f \( -name '*.sh' -o -name '*.py'  -o -name 'speedtest-cli' \) -exec chmod 750 {} \;"
 
 # second stage
-FROM alpine:3.20 as runner
+FROM alpine:3.23.2 as runner
 
 ARG INSTALL_DIR=/app
 
